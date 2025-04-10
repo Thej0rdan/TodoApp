@@ -3,6 +3,9 @@
 export default function Home() {
   return (
     <>
+      <form className="flex iems-start flex-col gap-2 w-[80%] max-w-[600px] mt-24 px-2 mx-auto">
+        <input type="text" name="title" placeholder="Enter Title" className="px-3 py-2 border-2 w-full" id="" />
+      </form>
     </>
   );
 }
