@@ -1,18 +1,36 @@
+"use client";
+import Todo from "@/Components/todo";
+import { useState } from "react";
+
 export default function Home() {
+
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+  })
+
+  const onChangeHandler = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFormData(form => ({...form,[name]:value}));
+    console.log(formData)
+  }
+
+  const onSubmitHandler = async (e) => {
+    e.preventDefault();
+    try {
+      //api code
+      
+    } catch (error) {
+      
+    }
+  }
+
   return (
     <>
-      <form className="flex iems-start flex-col gap-2 w-[80%] max-w-[600px] mt-24 px-2 mx-auto">
-        <input
-          type="text"
-          name="title"
-          placeholder="Enter Title"
-          className="px-3 py-2 border-2 w-full"
-        />
-        <textarea
-          name="description"
-          placeholder="Enter Description"
-          className="px-3 py-2 border-2 w-full"
-        ></textarea>
+      <form onSubmit={onSubmitHandler} className="flex iems-start flex-col gap-2 w-[80%] max-w-[600px] mt-24 px-2 mx-auto">
+        <input onChange={onChangeHandler} value={formData.title} type="text" name="title" placeholder="Enter Title" className="px-3 py-2 border-2 w-full"/>
+        <textarea onChange={onChangeHandler} value={formData.description} name="description" placeholder="Enter Description" className="px-3 py-2 border-2 w-full"></textarea>
         <button type="submit" className="bg-orange-600 py-3 px-11 text-white">
           Add Task
         </button>
@@ -40,19 +58,9 @@ export default function Home() {
             </tr>
           </thead>
           <tbody>
-            <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-              <th
-                scope="row"
-                className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-              >
-                Apple MacBook Pro 17"
-              </th>
-              <td className="px-6 py-4">Silver</td>
-              <td className="px-6 py-4">Laptop</td>
-              <td className="px-6 py-4">$2999</td>
-              <td className="px-6 py-4"></td>
-
-            </tr>
+            <Todo/>
+            <Todo/>
+            <Todo/>
           </tbody>
         </table>
       </div>
