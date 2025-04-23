@@ -1,6 +1,7 @@
 "use client";
 import Todo from "@/Components/todo";
 import { useState } from "react";
+import { ToastContainer, toast } from 'react-toastify';
 
 export default function Home() {
 
@@ -21,13 +22,16 @@ export default function Home() {
     try {
       //api code
       
+
+      toast.success("Task Added")
     } catch (error) {
-      
+      toast.error("Error")
     }
   }
 
   return (
     <>
+      <ToastContainer theme="dark"/>
       <form onSubmit={onSubmitHandler} className="flex iems-start flex-col gap-2 w-[80%] max-w-[600px] mt-24 px-2 mx-auto">
         <input onChange={onChangeHandler} value={formData.title} type="text" name="title" placeholder="Enter Title" className="px-3 py-2 border-2 w-full"/>
         <textarea onChange={onChangeHandler} value={formData.description} name="description" placeholder="Enter Description" className="px-3 py-2 border-2 w-full"></textarea>
