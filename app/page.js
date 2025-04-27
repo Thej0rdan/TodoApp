@@ -1,6 +1,7 @@
 "use client";
 import Todo from "@/Components/todo";
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { ToastContainer, toast } from 'react-toastify';
 
 export default function Home() {
@@ -8,6 +9,17 @@ export default function Home() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
+  })
+
+  const [todoData, setTodoData] = useState([]);
+
+  const fetch = async () => {
+    const response = await axios("/api");
+    setTodoData(response.data.todos);
+  }
+
+  useEffect(() => {
+    fetch();
   })
 
   const onChangeHandler = (e) => {
@@ -20,12 +32,15 @@ export default function Home() {
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     try {
-      //api code
-      
-
-      toast.success("Task Added")
+      console.log("Submitting:", formData);
+      const response = await axios.post("/api", formData);
+      toast.success(response.data.msg);
+      setFormData({
+        title: "",
+        description: "",
+      });
     } catch (error) {
-      toast.error("Error")
+      toast.error("Error");
     }
   }
 
@@ -62,9 +77,11 @@ export default function Home() {
             </tr>
           </thead>
           <tbody>
-            <Todo/>
-            <Todo/>
-            <Todo/>
+            {todoData.map((item, index) => {
+              return ( 
+                <Todo key={index} id={index} title={item.title} description={item.description} status={item.isCompleted} mongoID={item._id} fetch={fetch} />
+              )
+            })}
           </tbody>
         </table>
       </div>
